@@ -1,22 +1,25 @@
-#include <appdef.h>
-#include <cstddef>
-#include <cstdio>
 #include <sdk/os/debug.h>
+#include <sdk/os/serial.h>
+#include <cstdint>
 
-APP_NAME("Your Cool App Name")
-APP_AUTHOR("me")
-APP_DESCRIPTION("A very cool app!")
-APP_VERSION("1.0.0")
 
-int main(int argc, char **argv, char **envp) {
-  std::printf("Arguments:\n");
-  for (std::size_t i = 0; i < static_cast<std::size_t>(argc); i++)
-    std::printf(" - %zu: %s\n", i, argv[i]);
+extern "C" void SendMemoryRange(uint32_t startAddr, uint32_t endAddr);
 
-  std::printf("Environment:\n");
-  for (auto ptr = envp; *ptr != 0; ptr++)
-    std::printf("%s\n", *ptr);
 
-  std::fflush(stdout);
-  Debug_WaitKey();
+int main() {
+
+    /*Serial_Settings settings{};
+    std::memset(&settings, 0, sizeof(settings));
+    settings.bitrate = SERIAL_BITRATE_38400;
+    settings.parity = SERIAL_PARITY_NONE;
+    settings.data_length = SERIAL_DATA_LENGTH_8BIT;
+    settings.stop_bits = SERIAL_STOP_BITS_1;*/
+    /*uint8_t mode[] = {0,5,0,0,0,0};
+
+    Serial_Open(reinterpret_cast<const Serial_Settings*>(&mode[0]));
+    Serial_Write((unsigned char *)"Hallo", 5);
+    Serial_Close(false);*/
+    SendMemoryRange(0xFD800000, 0xFD800800);
+    Debug_WaitKey();
+    return 0;
 }
